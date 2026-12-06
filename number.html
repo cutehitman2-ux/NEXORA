@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Mind Guess | NEXORA</title>
+
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            #09294d,
+            transparent 38%
+        ),
+        #070709;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+}
+
+
+.game-container {
+
+    width: 100%;
+
+    max-width: 650px;
+
+    text-align: center;
+
+}
+
+
+/* TOP */
+
+.top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+
+}
+
+
+.back {
+
+    color: #888;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+}
+
+
+.back:hover {
+
+    color: white;
+
+}
+
+
+.logo {
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* HEADER */
+
+.badge {
+
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background: rgba(47,157,255,.1);
+
+    border: 1px solid
+        rgba(47,157,255,.25);
+
+    color: #4da8ff;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+
+}
+
+
+h1 {
+
+    font-size: 42px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.subtitle {
+
+    color: #777;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+}
+
+
+/* SCORE */
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+
+    margin: 30px 0;
+
+}
+
+
+.stat {
+
+    padding: 15px;
+
+    background: rgba(255,255,255,.04);
+
+    border: 1px solid
+        rgba(255,255,255,.08);
+
+    border-radius: 12px;
+
+}
+
+
+.stat span {
+
+    display: block;
+
+    color: #666;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.stat strong {
+
+    font-size: 22px;
+
+}
+
+
+#attempts {
+
+    color: #4da8ff;
+
+}
+
+
+#score {
+
+    color: #b8ff2c;
+
+}
+
+
+#best {
+
+    color: #ffcc4d;
+
+}
+
+
+/* GAME CARD */
+
+.game-card {
+
+    padding: 35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.05),
+            rgba(255,255,255,.015)
+        );
+
+    border: 1px solid
+        rgba(255,255,255,.08);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 25px 80px
+        rgba(0,0,0,.25);
+
+}
+
+
+/* RANGE */
+
+.range {
+
+    color: #777;
+
+    font-size: 12px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.range strong {
+
+    color: white;
+
+}
+
+
+/* INPUT */
+
+.input-area {
+
+    display: flex;
+
+    gap: 10px;
+
+    max-width: 430px;
+
+    margin: auto;
+
+}
+
+
+input {
+
+    width: 100%;
+
+    padding: 17px;
+
+    background: #09090c;
+
+    border: 1px solid #29292f;
+
+    border-radius: 10px;
+
+    color: white;
+
+    font-size: 18px;
+
+    text-align: center;
+
+    outline: none;
+
+}
+
+
+input:focus {
+
+    border-color: #4da8ff;
+
+    box-shadow:
+        0 0 20px
+        rgba(77,168,255,.1);
+
+}
+
+
+.guess-button {
+
+    padding: 0 22px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #4da8ff;
+
+    color: #03070b;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+}
+
+
+.guess-button:hover {
+
+    transform: translateY(-2px);
+
+}
+
+
+/* HINT */
+
+.hint {
+
+    min-height: 55px;
+
+    margin-top: 25px;
+
+}
+
+
+.hint-title {
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+}
+
+
+.hint-text {
+
+    color: #777;
+
+    font-size: 12px;
+
+    margin-top: 7px;
+
+}
+
+
+/* NUMBER DISPLAY */
+
+.number-display {
+
+    margin: 25px auto;
+
+    width: 120px;
+
+    height: 120px;
+
+    border-radius: 50%;
+
+    display: grid;
+
+    place-items: center;
+
+    background:
+        radial-gradient(
+            circle,
+            #123052,
+            #08121f
+        );
+
+    border: 1px solid
+        rgba(77,168,255,.3);
+
+    font-size: 35px;
+
+    font-weight: 800;
+
+    color: #4da8ff;
+
+}
+
+
+/* BUTTONS */
+
+.actions {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+}
+
+
+.action {
+
+    padding: 11px 18px;
+
+    border-radius: 9px;
+
+    border: 1px solid
+        rgba(255,255,255,.1);
+
+    background: transparent;
+
+    color: #aaa;
+
+    cursor: pointer;
+
+}
+
+
+.action:hover {
+
+    color: white;
+
+    border-color: #555;
+
+}
+
+
+/* DIFFICULTY */
+
+.difficulty {
+
+    margin-top: 25px;
+
+    color: #666;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+}
+
+
+.difficulty-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 10px;
+
+}
+
+
+.diff {
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    border: 1px solid
+        rgba(255,255,255,.08);
+
+    background: transparent;
+
+    color: #777;
+
+    cursor: pointer;
+
+    font-size: 10px;
+
+}
+
+
+.diff.active {
+
+    background: white;
+
+    color: black;
+
+}
+
+
+/* WIN */
+
+.win {
+
+    animation: win .5s ease;
+
+}
+
+
+@keyframes win {
+
+    0% {
+
+        transform: scale(.95);
+
+    }
+
+    60% {
+
+        transform: scale(1.03);
+
+    }
+
+    100% {
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:500px) {
+
+    h1 {
+
+        font-size: 32px;
+
+    }
+
+    .game-card {
+
+        padding: 22px 15px;
+
+    }
+
+    .input-area {
+
+        flex-direction: column;
+
+    }
+
+    .guess-button {
+
+        height: 48px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="game-container">
+
+
+    <!-- TOP -->
+
+    <div class="top">
+
+        <a
+            href="../index.html"
+            class="back"
+        >
+            ← Back
+        </a>
+
+        <div class="logo">
+            MIND GUESS
+        </div>
+
+        <div style="width:45px;"></div>
+
+    </div>
+
+
+    <span class="badge">
+        BRAIN CHALLENGE
+    </span>
+
+
+    <h1>
+        Crack the Number.
+    </h1>
+
+
+    <p class="subtitle">
+
+        I'm thinking of a number.
+
+        <br>
+
+        Can you find it before your attempts run out?
+
+    </p>
+
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+
+        <div class="stat">
+
+            <span>
+                ATTEMPTS
+            </span>
+
+            <strong id="attempts">
+                10
+            </strong>
+
+        </div>
+
+
+        <div class="stat">
+
+            <span>
+                SCORE
+            </span>
+
+            <strong id="score">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="stat">
+
+            <span>
+                BEST
+            </span>
+
+            <strong id="best">
+                0
+            </strong>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- GAME -->
+
+    <div
+        class="game-card"
+        id="gameCard"
+    >
+
+
+        <div class="range">
+
+            NUMBER RANGE:
+
+            <strong id="range">
+                1 — 100
+            </strong>
+
+        </div>
+
+
+        <div class="number-display">
+            ?
+        </div>
+
+
+        <div class="input-area">
+
+            <input
+                type="number"
+                id="guessInput"
+                placeholder="Enter number"
+                min="1"
+                max="100"
+            >
+
+
+            <button
+                class="guess-button"
+                onclick="makeGuess()"
+            >
+                GUESS
+            </button>
+
+        </div>
+
+
+        <div class="hint">
+
+            <div
+                class="hint-title"
+                id="hintTitle"
+            >
+                Make your first guess
+            </div>
+
+
+            <div
+                class="hint-text"
+                id="hintText"
+            >
+                Choose a number between 1 and 100.
+            </div>
+
+        </div>
+
+
+        <div class="actions">
+
+            <button
+                class="action"
+                onclick="newGame()"
+            >
+                New Game
+            </button>
+
+
+            <button
+                class="action"
+                onclick="giveHint()"
+            >
+                💡 Hint
+            </button>
+
+        </div>
+
+
+        <div class="difficulty">
+
+            DIFFICULTY
+
+
+            <div class="difficulty-buttons">
+
+
+                <button
+                    class="diff active"
+                    onclick="setDifficulty(100, 10, this)"
+                >
+                    EASY
+                </button>
+
+
+                <button
+                    class="diff"
+                    onclick="setDifficulty(200, 8, this)"
+                >
+                    MEDIUM
+                </button>
+
+
+                <button
+                    class="diff"
+                    onclick="setDifficulty(500, 6, this)"
+                >
+                    HARD
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+let maxNumber = 100;
+
+let maxAttempts = 10;
+
+let attempts = maxAttempts;
+
+let secretNumber;
+
+let score = 0;
+
+let best =
+    Number(
+        localStorage.getItem(
+            "mindGuessBest"
+        )
+    ) || 0;
+
+
+document.getElementById(
+    "best"
+).textContent = best;
+
+
+function newGame() {
+
+    secretNumber =
+        Math.floor(
+            Math.random() *
+            maxNumber
+        ) + 1;
+
+
+    attempts = maxAttempts;
+
+
+    document.getElementById(
+        "attempts"
+    ).textContent = attempts;
+
+
+    document.getElementById(
+        "hintTitle"
+    ).textContent =
+        "Make your first guess";
+
+
+    document.getElementById(
+        "hintText"
+    ).textContent =
+        `Choose a number between 1 and ${maxNumber}.`;
+
+
+    document.querySelector(
+        ".number-display"
+    ).textContent = "?";
+
+
+    document.getElementById(
+        "guessInput"
+    ).value = "";
+
+
+    document.getElementById(
+        "guessInput"
+    ).disabled = false;
+
+
+    document.querySelector(
+        ".guess-button"
+    ).disabled = false;
+
+}
+
+
+function makeGuess() {
+
+    const input =
+        document.getElementById(
+            "guessInput"
+        );
+
+
+    const guess =
+        Number(input.value);
+
+
+    if (!guess) {
+
+        showMessage(
+            "⚠️ Enter a number",
+            "Type a valid number first."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        guess < 1 ||
+        guess > maxNumber
+    ) {
+
+        showMessage(
+            "❌ Out of range",
+            `Use a number between 1 and ${maxNumber}.`
+        );
+
+        return;
+
+    }
+
+
+    attempts--;
+
+
+    document.getElementById(
+        "attempts"
+    ).textContent = attempts;
+
+
+    document.querySelector(
+        ".number-display"
+    ).textContent = guess;
+
+
+    if (
+        guess === secretNumber
+    ) {
+
+        const roundScore =
+            attempts * 10;
+
+
+        score += roundScore;
+
+
+        if (score > best) {
+
+            best = score;
+
+            localStorage.setItem(
+                "mindGuessBest",
+                best
+            );
+
+        }
+
+
+        document.getElementById(
+            "score"
+        ).textContent = score;
+
+
+        document.getElementById(
+            "best"
+        ).textContent = best;
+
+
+        showMessage(
+            "🎉 PERFECT!",
+            `You found it! The number was ${secretNumber}. +${roundScore} points`
+        );
+
+
+        document.getElementById(
+            "gameCard"
+        ).classList.add("win");
+
+
+        endGame();
+
+
+        return;
+
+    }
+
+
+    if (attempts <= 0) {
+
+        showMessage(
+            "💀 GAME OVER",
+            `The number was ${secretNumber}.`
+        );
+
+
+        endGame();
+
+
+        return;
+
+    }
+
+
+    if (
+        guess < secretNumber
+    ) {
+
+        showMessage(
+            "📈 Too Low",
+            "Try a higher number."
+        );
+
+    }
+
+    else {
+
+        showMessage(
+            "📉 Too High",
+            "Try a lower number."
+        );
+
+    }
+
+
+    input.value = "";
+
+    input.focus();
+
+}
+
+
+function showMessage(
+    title,
+    text
+) {
+
+    document.getElementById(
+        "hintTitle"
+    ).textContent = title;
+
+
+    document.getElementById(
+        "hintText"
+    ).textContent = text;
+
+}
+
+
+function endGame() {
+
+    document.getElementById(
+        "guessInput"
+    ).disabled = true;
+
+
+    document.querySelector(
+        ".guess-button"
+    ).disabled = true;
+
+}
+
+
+function giveHint() {
+
+    if (!secretNumber) {
+        return;
+    }
+
+
+    const half =
+        Math.floor(
+            maxNumber / 2
+        );
+
+
+    if (
+        secretNumber <= half
+    ) {
+
+        showMessage(
+            "💡 HINT",
+            "The number is in the lower half."
+        );
+
+    }
+
+    else {
+
+        showMessage(
+            "💡 HINT",
+            "The number is in the upper half."
+        );
+
+    }
+
+}
+
+
+function setDifficulty(
+    newMax,
+    newAttempts,
+    button
+) {
+
+    maxNumber = newMax;
+
+    maxAttempts = newAttempts;
+
+
+    document
+        .querySelectorAll(".diff")
+        .forEach(btn => {
+
+            btn.classList.remove(
+                "active"
+            );
+
+        });
+
+
+    button.classList.add("active");
+
+
+    document.getElementById(
+        "range"
+    ).textContent =
+        `1 — ${maxNumber}`;
+
+
+    newGame();
+
+}
+
+
+document.getElementById(
+    "guessInput"
+).addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Enter"
+        ) {
+
+            makeGuess();
+
+        }
+
+    }
+);
+
+
+newGame();
+
+</script>
+
+
+</body>
+
+</html>

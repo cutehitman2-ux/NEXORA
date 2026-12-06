@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Neon Hacker | NEXORA</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% 10%,
+            #35104b,
+            transparent 40%
+        ),
+        #050507;
+
+    color:white;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+}
+
+.container{
+
+    width:100%;
+
+    max-width:680px;
+
+    text-align:center;
+
+}
+
+.top{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:20px;
+
+}
+
+.back{
+
+    color:#777;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+}
+
+.back:hover{
+
+    color:white;
+
+}
+
+.logo{
+
+    font-size:25px;
+
+    font-weight:bold;
+
+    letter-spacing:2px;
+
+    color:#fff;
+
+}
+
+.badge{
+
+    display:inline-block;
+
+    padding:7px 13px;
+
+    border-radius:20px;
+
+    color:#e83cff;
+
+    border:
+        1px solid
+        rgba(232,60,255,.3);
+
+    background:
+        rgba(232,60,255,.07);
+
+    font-size:10px;
+
+    letter-spacing:2px;
+
+    margin-bottom:13px;
+
+}
+
+h1{
+
+    font-size:39px;
+
+    margin-bottom:8px;
+
+}
+
+.subtitle{
+
+    color:#777;
+
+    font-size:13px;
+
+}
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:10px;
+
+    margin:23px 0;
+
+}
+
+.stat{
+
+    padding:14px;
+
+    background:
+        rgba(255,255,255,.035);
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    border-radius:12px;
+
+}
+
+.stat span{
+
+    display:block;
+
+    color:#666;
+
+    font-size:9px;
+
+    letter-spacing:1.5px;
+
+    margin-bottom:6px;
+
+}
+
+.stat strong{
+
+    font-size:21px;
+
+}
+
+#score{
+
+    color:#b8ff2c;
+
+}
+
+#level{
+
+    color:#e83cff;
+
+}
+
+#timer{
+
+    color:#4da8ff;
+
+}
+
+.console{
+
+    width:min(94vw,560px);
+
+    margin:auto;
+
+    padding:22px;
+
+    background:#0b0b10;
+
+    border:
+        1px solid
+        rgba(232,60,255,.3);
+
+    border-radius:16px;
+
+    box-shadow:
+        0 0 35px
+        rgba(232,60,255,.08);
+
+    text-align:left;
+
+}
+
+.console-top{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    margin-bottom:18px;
+
+}
+
+.dot{
+
+    width:9px;
+
+    height:9px;
+
+    border-radius:50%;
+
+    background:#e83cff;
+
+    box-shadow:
+        0 0 10px
+        #e83cff;
+
+}
+
+.terminal{
+
+    color:#777;
+
+    font-size:11px;
+
+    line-height:1.8;
+
+    margin-bottom:17px;
+
+}
+
+.terminal strong{
+
+    color:#b8ff2c;
+
+}
+
+.code-title{
+
+    color:#aaa;
+
+    font-size:11px;
+
+    letter-spacing:1px;
+
+    margin-bottom:9px;
+
+}
+
+.code{
+
+    min-height:62px;
+
+    padding:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:9px;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(232,60,255,.06),
+            rgba(77,168,255,.06)
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    margin-bottom:20px;
+
+    overflow:hidden;
+
+}
+
+.code span{
+
+    width:39px;
+
+    height:39px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:7px;
+
+    color:#e83cff;
+
+    border:
+        1px solid
+        rgba(232,60,255,.25);
+
+    background:#15101a;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+}
+
+.instruction{
+
+    color:#888;
+
+    font-size:12px;
+
+    text-align:center;
+
+    margin-bottom:14px;
+
+}
+
+.options{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:10px;
+
+}
+
+.option{
+
+    min-height:58px;
+
+    border-radius:10px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.1);
+
+    background:
+        #101015;
+
+    color:#aaa;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.15s;
+
+}
+
+.option:hover{
+
+    color:white;
+
+    border-color:#e83cff;
+
+    box-shadow:
+        0 0 16px
+        rgba(232,60,255,.15);
+
+    transform:
+        translateY(-2px);
+
+}
+
+.option.correct{
+
+    color:#b8ff2c;
+
+    border-color:#b8ff2c;
+
+    box-shadow:
+        0 0 20px
+        rgba(184,255,44,.2);
+
+}
+
+.option.wrong{
+
+    color:#ff4d7d;
+
+    border-color:#ff4d7d;
+
+    box-shadow:
+        0 0 20px
+        rgba(255,77,125,.2);
+
+}
+
+.progress{
+
+    height:5px;
+
+    background:#19191e;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-top:18px;
+
+}
+
+.progress-bar{
+
+    width:100%;
+
+    height:100%;
+
+    background:#e83cff;
+
+    transition:
+        width .1s linear;
+
+}
+
+.message{
+
+    min-height:42px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#777;
+
+    font-size:12px;
+
+    margin-top:8px;
+
+}
+
+.actions{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:10px;
+
+    margin-top:10px;
+
+}
+
+.button{
+
+    padding:11px 20px;
+
+    border-radius:9px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.1);
+
+    background:transparent;
+
+    color:#aaa;
+
+    cursor:pointer;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+}
+
+.button:hover{
+
+    color:white;
+
+    border-color:#555;
+
+}
+
+.overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        rgba(0,0,0,.78);
+
+    backdrop-filter:
+        blur(10px);
+
+    z-index:100;
+
+}
+
+.overlay.hidden{
+
+    display:none;
+
+}
+
+.box{
+
+    width:min(90%,400px);
+
+    padding:35px 25px;
+
+    text-align:center;
+
+    background:#111116;
+
+    border:
+        1px solid
+        rgba(232,60,255,.35);
+
+    border-radius:20px;
+
+    box-shadow:
+        0 0 45px
+        rgba(232,60,255,.12);
+
+}
+
+.emoji{
+
+    font-size:55px;
+
+    margin-bottom:10px;
+
+}
+
+.box h2{
+
+    font-size:28px;
+
+    margin-bottom:10px;
+
+}
+
+.box p{
+
+    color:#888;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+}
+
+.start{
+
+    margin-top:20px;
+
+    padding:13px 27px;
+
+    border:0;
+
+    border-radius:9px;
+
+    background:#e83cff;
+
+    color:white;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+.start:hover{
+
+    box-shadow:
+        0 8px 25px
+        rgba(232,60,255,.25);
+
+    transform:
+        translateY(-2px);
+
+}
+
+@media(max-width:500px){
+
+    body{
+
+        padding:14px;
+
+    }
+
+    h1{
+
+        font-size:31px;
+
+    }
+
+    .console{
+
+        padding:15px;
+
+    }
+
+    .options{
+
+        grid-template-columns:
+            repeat(4,1fr);
+
+    }
+
+    .option{
+
+        min-height:54px;
+
+    }
+
+    .code span{
+
+        width:34px;
+
+        height:34px;
+
+        font-size:13px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="top">
+
+        <a
+            href="../index.html"
+            class="back"
+        >
+            ← Back
+        </a>
+
+        <div class="logo">
+            NEXORA
+        </div>
+
+        <div style="width:45px"></div>
+
+    </div>
+
+
+    <span class="badge">
+        CYBER PUZZLE
+    </span>
+
+
+    <h1>
+        Crack the Code.
+    </h1>
+
+
+    <p class="subtitle">
+        Memorize the sequence and hack the system.
+    </p>
+
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <span>
+                SCORE
+            </span>
+
+            <strong id="score">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="stat">
+
+            <span>
+                LEVEL
+            </span>
+
+            <strong id="level">
+                1
+            </strong>
+
+        </div>
+
+
+        <div class="stat">
+
+            <span>
+                TIME
+            </span>
+
+            <strong id="timer">
+                10
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="console">
+
+
+        <div class="console-top">
+
+            <div class="dot"></div>
+
+            <div class="dot"></div>
+
+            <div class="dot"></div>
+
+        </div>
+
+
+        <div class="terminal">
+
+            > SYSTEM STATUS:
+            <strong>ONLINE</strong><br>
+
+            > FIREWALL:
+            <strong>ACTIVE</strong><br>
+
+            > ACCESS:
+            <strong>LOCKED</strong>
+
+        </div>
+
+
+        <div class="code-title">
+            TARGET SEQUENCE
+        </div>
+
+
+        <div
+            class="code"
+            id="code"
+        ></div>
+
+
+        <div class="instruction">
+
+            Select the symbols in the
+            exact same order.
+
+        </div>
+
+
+        <div
+            class="options"
+            id="options"
+        ></div>
+
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                id="progress"
+            ></div>
+
+        </div>
+
+
+        <div
+            class="message"
+            id="message"
+        >
+            Press START to begin hacking.
+
+        </div>
+
+
+    </div>
+
+
+    <div class="actions">
+
+        <button
+            class="button"
+            id="restart"
+        >
+            RESTART
+        </button>
+
+    </div>
+
+
+</div>
+
+
+<div
+    class="overlay"
+    id="overlay"
+>
+
+
+    <div class="box">
+
+
+        <div
+            class="emoji"
+            id="emoji"
+        >
+            🧠
+        </div>
+
+
+        <h2
+            id="overlayTitle"
+        >
+            NEON HACKER
+        </h2>
+
+
+        <p
+            id="overlayText"
+        >
+            Memorize the code sequence,
+            then enter it before the timer
+            reaches zero.
+        </p>
+
+
+        <button
+            class="start"
+            id="start"
+        >
+            START HACK
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const codeBox =
+    document.getElementById(
+        "code"
+    );
+
+const optionsBox =
+    document.getElementById(
+        "options"
+    );
+
+const scoreEl =
+    document.getElementById(
+        "score"
+    );
+
+const levelEl =
+    document.getElementById(
+        "level"
+    );
+
+const timerEl =
+    document.getElementById(
+        "timer"
+    );
+
+const progress =
+    document.getElementById(
+        "progress"
+    );
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+const overlay =
+    document.getElementById(
+        "overlay"
+    );
+
+const overlayTitle =
+    document.getElementById(
+        "overlayTitle"
+    );
+
+const overlayText =
+    document.getElementById(
+        "overlayText"
+    );
+
+const emoji =
+    document.getElementById(
+        "emoji"
+    );
+
+const start =
+    document.getElementById(
+        "start"
+    );
+
+const restart =
+    document.getElementById(
+        "restart"
+    );
+
+
+/* =========================
+   SYMBOLS
+========================= */
+
+const symbols = [
+
+    "01",
+    "10",
+    "11",
+    "00",
+    "A7",
+    "F3",
+    "C9",
+    "B2",
+    "X1",
+    "Z4",
+    "K8",
+    "Q5"
+
+];
+
+
+/* =========================
+   GAME STATE
+========================= */
+
+let sequence = [];
+
+let playerSequence = [];
+
+let level = 1;
+
+let score = 0;
+
+let time = 10;
+
+let timerInterval = null;
+
+let gameActive = false;
+
+let selecting = false;
+
+
+/* =========================
+   SHUFFLE
+========================= */
+
+function shuffle(array){
+
+    const copy =
+        [...array];
+
+    for(
+        let i=copy.length-1;
+        i>0;
+        i--
+    ){
+
+        const j =
+            Math.floor(
+                Math.random()*
+                (i+1)
+            );
+
+        [
+            copy[i],
+            copy[j]
+        ]=[
+            copy[j],
+            copy[i]
+        ];
+
+    }
+
+    return copy;
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+function startGame(){
+
+    clearInterval(
+        timerInterval
+    );
+
+    level=1;
+
+    score=0;
+
+    scoreEl.textContent=score;
+
+    levelEl.textContent=level;
+
+    gameActive=true;
+
+    overlay.classList.add(
+        "hidden"
+    );
+
+    nextRound();
+
+}
+
+
+/* =========================
+   NEXT ROUND
+========================= */
+
+function nextRound(){
+
+    selecting=false;
+
+    playerSequence=[];
+
+    clearInterval(
+        timerInterval
+    );
+
+
+    const length =
+        Math.min(
+            3+level,
+            9
+        );
+
+
+    sequence=[];
+
+
+    for(
+        let i=0;
+        i<length;
+        i++
+    ){
+
+        sequence.push(
+            symbols[
+                Math.floor(
+                    Math.random()*
+                    symbols.length
+                )
+            ]
+        );
+
+    }
+
+
+    showSequence();
+
+}
+
+
+/* =========================
+   SHOW CODE
+========================= */
+
+function showSequence(){
+
+    codeBox.innerHTML="";
+
+    optionsBox.innerHTML="";
+
+    message.textContent=
+        "MEMORIZE THE SEQUENCE...";
+
+
+    sequence.forEach(
+        (symbol,index)=>{
+
+            const span =
+                document.createElement(
+                    "span"
+                );
+
+            span.textContent=symbol;
+
+            span.style.animation=
+                `flash .4s ${index*.1}s`;
+
+            codeBox.appendChild(
+                span
+            );
+
+        }
+    );
+
+
+    time =
+        Math.max(
+            5,
+            12-level*.45
+        );
+
+
+    timerEl.textContent=
+        Math.ceil(time);
+
+
+    progress.style.width="100%";
+
+
+    setTimeout(
+        ()=>{
+            if(gameActive){
+                hideSequence();
+            }
+        },
+        1300
+    );
+
+}
+
+
+/* =========================
+   HIDE CODE
+========================= */
+
+function hideSequence(){
+
+    codeBox.innerHTML="";
+
+
+    const choices =
+        shuffle(
+            [
+                ...sequence,
+                ...getRandomSymbols(
+                    8-sequence.length
+                )
+            ]
+        );
+
+
+    choices.forEach(
+        symbol=>{
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+            button.className=
+                "option";
+
+            button.textContent=
+                symbol;
+
+            button.addEventListener(
+                "click",
+                ()=>{
+                    selectSymbol(
+                        symbol,
+                        button
+                    );
+                }
+            );
+
+            optionsBox.appendChild(
+                button
+            );
+
+        }
+    );
+
+
+    selecting=true;
+
+    message.textContent=
+        "ENTER THE CODE!";
+
+
+    startTimer();
+
+}
+
+
+/* =========================
+   RANDOM SYMBOLS
+========================= */
+
+function getRandomSymbols(count){
+
+    const result=[];
+
+    while(
+        result.length<count
+    ){
+
+        const symbol=
+            symbols[
+                Math.floor(
+                    Math.random()*
+                    symbols.length
+                )
+            ];
+
+        if(
+            !sequence.includes(symbol) &&
+            !result.includes(symbol)
+        ){
+
+            result.push(symbol);
+
+        }
+
+    }
+
+    return result;
+
+}
+
+
+/* =========================
+   TIMER
+========================= */
+
+function startTimer(){
+
+    clearInterval(
+        timerInterval
+    );
+
+    const total=time;
+
+    const startTime=
+        Date.now();
+
+
+    timerInterval=
+        setInterval(
+            ()=>{
+
+                const elapsed=
+                    (
+                        Date.now()-
+                        startTime
+                    )/1000;
+
+                const remaining=
+                    Math.max(
+                        0,
+                        total-elapsed
+                    );
+
+
+                timerEl.textContent=
+                    Math.ceil(
+                        remaining
+                    );
+
+
+                progress.style.width=
+                    (
+                        remaining/
+                        total*
+                        100
+                    )+"%";
+
+
+                if(
+                    remaining<=0
+                ){
+
+                    clearInterval(
+                        timerInterval
+                    );
+
+                    timeOut();
+
+                }
+
+            },
+            50
+        );
+
+}
+
+
+/* =========================
+   SELECT
+========================= */
+
+function selectSymbol(
+    symbol,
+    button
+){
+
+    if(
+        !gameActive ||
+        !selecting
+    ){
+
+        return;
+
+    }
+
+
+    const index=
+        playerSequence.length;
+
+
+    if(
+        symbol===
+        sequence[index]
+    ){
+
+        button.classList.add(
+            "correct"
+        );
+
+
+        playerSequence.push(
+            symbol
+        );
+
+
+        const points =
+            20+
+            level*5;
+
+
+        score+=points;
+
+        scoreEl.textContent=
+            score;
+
+
+        if(
+            playerSequence.length===
+            sequence.length
+        ){
+
+            selecting=false;
+
+            clearInterval(
+                timerInterval
+            );
+
+
+            message.textContent=
+                "✓ ACCESS GRANTED — LEVEL COMPLETE";
+
+
+            level++;
+
+            levelEl.textContent=
+                level;
+
+
+            setTimeout(
+                ()=>{
+                    if(gameActive){
+                        nextRound();
+                    }
+                },
+                700
+            );
+
+        }
+
+    }
+
+    else{
+
+        button.classList.add(
+            "wrong"
+        );
+
+        selecting=false;
+
+        clearInterval(
+            timerInterval
+        );
+
+        gameOver(
+            "WRONG CODE"
+        );
+
+    }
+
+}
+
+
+/* =========================
+   TIME OUT
+========================= */
+
+function timeOut(){
+
+    selecting=false;
+
+    gameOver(
+        "TIME EXPIRED"
+    );
+
+}
+
+
+/* =========================
+   GAME OVER
+========================= */
+
+function gameOver(reason){
+
+    gameActive=false;
+
+    clearInterval(
+        timerInterval
+    );
+
+
+    emoji.textContent="💀";
+
+    overlayTitle.textContent=
+        reason;
+
+    overlayText.textContent=
+        `SYSTEM LOCKED. Final score: ${score}. You reached level ${level}.`;
+
+
+    start.textContent=
+        "TRY AGAIN";
+
+
+    overlay.classList.remove(
+        "hidden"
+    );
+
+
+    message.textContent=
+        "Connection terminated.";
+
+}
+
+
+/* =========================
+   RESTART
+========================= */
+
+restart.addEventListener(
+    "click",
+    ()=>{
+        clearInterval(
+            timerInterval
+        );
+
+        gameActive=false;
+
+        overlayTitle.textContent=
+            "NEON HACKER";
+
+        overlayText.textContent=
+            "Memorize the code sequence, then enter it before the timer reaches zero.";
+
+        emoji.textContent="🧠";
+
+        start.textContent=
+            "START HACK";
+
+        overlay.classList.remove(
+            "hidden"
+        );
+
+        codeBox.innerHTML="";
+
+        optionsBox.innerHTML="";
+
+        score=0;
+
+        level=1;
+
+        scoreEl.textContent=0;
+
+        levelEl.textContent=1;
+
+        timerEl.textContent=10;
+
+        progress.style.width="100%";
+
+        message.textContent=
+            "Press START to begin hacking.";
+
+    }
+);
+
+
+/* =========================
+   START BUTTON
+========================= */
+
+start.addEventListener(
+    "click",
+    startGame
+);
+
+
+/* =========================
+   KEYBOARD
+========================= */
+
+document.addEventListener(
+    "keydown",
+    event=>{
+
+        if(
+            !gameActive ||
+            !selecting
+        ){
+
+            return;
+
+        }
+
+
+        const key=
+            event.key.toUpperCase();
+
+
+        const buttons=
+            document.querySelectorAll(
+                ".option"
+            );
+
+
+        buttons.forEach(
+            button=>{
+
+                if(
+                    button.textContent===
+                    key
+                ){
+
+                    button.click();
+
+                }
+
+            }
+        );
+
+    }
+);
+
+
+/* =========================
+   INIT
+========================= */
+
+message.textContent=
+    "Press START to begin hacking.";
+
+</script>
+
+
+<style>
+
+/* Small animation */
+
+@keyframes flash{
+
+    0%{
+        opacity:.2;
+        transform:scale(.8);
+    }
+
+    100%{
+        opacity:1;
+        transform:scale(1);
+    }
+
+}
+
+</style>
+
+</body>
+
+</html>

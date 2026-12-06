@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RPS Arena | NEXORA</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            #35150b,
+            transparent 35%
+        ),
+        #070709;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+}
+
+
+/* TOP */
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 35px;
+}
+
+.back {
+    color: #999;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back:hover {
+    color: white;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+/* SCORE */
+
+.scoreboard {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+
+    max-width: 500px;
+
+    margin: 0 auto 35px;
+}
+
+.score-card {
+    background: rgba(255,255,255,.04);
+
+    border: 1px solid
+        rgba(255,255,255,.08);
+
+    border-radius: 14px;
+
+    padding: 15px;
+}
+
+.score-card span {
+    display: block;
+
+    color: #777;
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 7px;
+}
+
+.score-card strong {
+    font-size: 25px;
+}
+
+.you {
+    color: #ff8a45;
+}
+
+.ai {
+    color: #8f7cff;
+}
+
+.streak {
+    color: #b8ff2c;
+}
+
+
+/* ARENA */
+
+.arena {
+    display: grid;
+
+    grid-template-columns:
+        1fr auto 1fr;
+
+    align-items: center;
+
+    gap: 30px;
+
+    margin-bottom: 35px;
+}
+
+.player h3 {
+    color: #aaa;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.choice-display {
+    width: 180px;
+    height: 180px;
+
+    margin: auto;
+
+    display: grid;
+    place-items: center;
+
+    background: #101014;
+
+    border: 1px solid
+        rgba(255,255,255,.08);
+
+    border-radius: 25px;
+
+    font-size: 90px;
+
+    transition: .3s;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,.25);
+}
+
+.choice-display.active {
+    transform: scale(1.06);
+
+    border-color:
+        rgba(255,138,69,.5);
+}
+
+.ai-display.active {
+    border-color:
+        rgba(143,124,255,.5);
+}
+
+.vs {
+    font-size: 15px;
+
+    font-weight: 800;
+
+    color: #555;
+}
+
+
+/* RESULT */
+
+.result {
+    min-height: 70px;
+
+    margin-bottom: 30px;
+}
+
+.result-title {
+    font-size: 25px;
+
+    font-weight: 800;
+}
+
+.result-sub {
+    color: #777;
+
+    font-size: 13px;
+
+    margin-top: 7px;
+}
+
+
+/* CHOICES */
+
+.choose-title {
+    color: #777;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.choices {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+}
+
+.choice {
+    width: 110px;
+    height: 110px;
+
+    border-radius: 18px;
+
+    border: 1px solid
+        rgba(255,255,255,.08);
+
+    background: #101014;
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+.choice:hover {
+    transform: translateY(-8px);
+
+    background: #17171d;
+
+    border-color:
+        rgba(255,138,69,.5);
+
+    box-shadow:
+        0 15px 35px
+        rgba(0,0,0,.3);
+}
+
+.choice:active {
+    transform: scale(.94);
+}
+
+.choice .emoji {
+    display: block;
+
+    font-size: 40px;
+
+    margin-bottom: 7px;
+}
+
+.choice span:last-child {
+    color: #888;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+
+/* BUTTON */
+
+.reset {
+    margin-top: 30px;
+
+    padding: 12px 22px;
+
+    background: transparent;
+
+    border: 1px solid
+        rgba(255,255,255,.1);
+
+    color: #aaa;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+}
+
+.reset:hover {
+    color: white;
+
+    border-color: #555;
+}
+
+
+/* ANIMATION */
+
+@keyframes shake {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-12deg);
+    }
+
+    50% {
+        transform: rotate(12deg);
+    }
+
+    75% {
+        transform: rotate(-8deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+
+}
+
+.shake {
+    animation: shake .45s;
+}
+
+
+/* MOBILE */
+
+@media(max-width:650px) {
+
+    .arena {
+        gap: 10px;
+    }
+
+    .choice-display {
+        width: 130px;
+        height: 130px;
+
+        font-size: 65px;
+    }
+
+    .choices {
+        gap: 8px;
+    }
+
+    .choice {
+        width: 90px;
+        height: 90px;
+    }
+
+    .choice .emoji {
+        font-size: 30px;
+    }
+
+}
+
+@media(max-width:430px) {
+
+    .top .logo {
+        font-size: 21px;
+    }
+
+    .choice-display {
+        width: 105px;
+        height: 105px;
+
+        font-size: 50px;
+    }
+
+    .choices {
+        gap: 5px;
+    }
+
+    .choice {
+        width: 82px;
+        height: 82px;
+    }
+
+    .choice .emoji {
+        font-size: 27px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="game-container">
+
+
+    <!-- TOP -->
+
+    <div class="top">
+
+        <a
+            href="../index.html"
+            class="back"
+        >
+            ← Back
+        </a>
+
+        <div class="logo">
+            RPS ARENA
+        </div>
+
+        <div style="width:45px;"></div>
+
+    </div>
+
+
+    <!-- SCORE -->
+
+    <div class="scoreboard">
+
+        <div class="score-card">
+
+            <span>
+                YOU
+            </span>
+
+            <strong
+                id="playerScore"
+                class="you"
+            >
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="score-card">
+
+            <span>
+                STREAK
+            </span>
+
+            <strong
+                id="streak"
+                class="streak"
+            >
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="score-card">
+
+            <span>
+                AI
+            </span>
+
+            <strong
+                id="aiScore"
+                class="ai"
+            >
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- ARENA -->
+
+    <div class="arena">
+
+
+        <div class="player">
+
+            <h3>
+                YOU
+            </h3>
+
+            <div
+                id="playerChoice"
+                class="choice-display active"
+            >
+                ❔
+            </div>
+
+        </div>
+
+
+        <div class="vs">
+            VS
+        </div>
+
+
+        <div class="player">
+
+            <h3>
+                COMPUTER
+            </h3>
+
+            <div
+                id="aiChoice"
+                class="choice-display ai-display active"
+            >
+                ❔
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- RESULT -->
+
+    <div class="result">
+
+        <div
+            id="resultTitle"
+            class="result-title"
+        >
+            Make your move
+        </div>
+
+        <div
+            id="resultSub"
+            class="result-sub"
+        >
+            Choose Rock, Paper or Scissors
+        </div>
+
+    </div>
+
+
+    <!-- CHOICES -->
+
+    <div class="choose-title">
+        CHOOSE YOUR WEAPON
+    </div>
+
+
+    <div class="choices">
+
+
+        <button
+            class="choice"
+            onclick="play('rock')"
+        >
+
+            <span class="emoji">
+                ✊
+            </span>
+
+            <span>
+                ROCK
+            </span>
+
+        </button>
+
+
+        <button
+            class="choice"
+            onclick="play('paper')"
+        >
+
+            <span class="emoji">
+                ✋
+            </span>
+
+            <span>
+                PAPER
+            </span>
+
+        </button>
+
+
+        <button
+            class="choice"
+            onclick="play('scissors')"
+        >
+
+            <span class="emoji">
+                ✌️
+            </span>
+
+            <span>
+                SCISSORS
+            </span>
+
+        </button>
+
+
+    </div>
+
+
+    <button
+        class="reset"
+        onclick="resetGame()"
+    >
+        Reset Score
+    </button>
+
+
+</div>
+
+
+<script>
+
+
+const icons = {
+
+    rock: "✊",
+
+    paper: "✋",
+
+    scissors: "✌️"
+
+};
+
+
+let playerScore = 0;
+
+let aiScore = 0;
+
+let streak = 0;
+
+
+function play(playerChoice) {
+
+
+    const choices = [
+        "rock",
+        "paper",
+        "scissors"
+    ];
+
+
+    const aiChoice =
+        choices[
+            Math.floor(
+                Math.random() *
+                choices.length
+            )
+        ];
+
+
+    const playerDisplay =
+        document.getElementById(
+            "playerChoice"
+        );
+
+
+    const aiDisplay =
+        document.getElementById(
+            "aiChoice"
+        );
+
+
+    const resultTitle =
+        document.getElementById(
+            "resultTitle"
+        );
+
+
+    const resultSub =
+        document.getElementById(
+            "resultSub"
+        );
+
+
+    playerDisplay.textContent =
+        icons[playerChoice];
+
+
+    aiDisplay.textContent =
+        icons[aiChoice];
+
+
+    playerDisplay.classList.add(
+        "shake"
+    );
+
+
+    aiDisplay.classList.add(
+        "shake"
+    );
+
+
+    setTimeout(() => {
+
+        playerDisplay.classList.remove(
+            "shake"
+        );
+
+        aiDisplay.classList.remove(
+            "shake"
+        );
+
+    }, 500);
+
+
+    if (
+        playerChoice === aiChoice
+    ) {
+
+        streak = 0;
+
+        resultTitle.textContent =
+            "🤝 DRAW";
+
+        resultSub.textContent =
+            "Both chose " +
+            capitalize(aiChoice);
+
+
+    }
+
+    else if (
+
+        (
+            playerChoice === "rock" &&
+            aiChoice === "scissors"
+        )
+
+        ||
+
+        (
+            playerChoice === "paper" &&
+            aiChoice === "rock"
+        )
+
+        ||
+
+        (
+            playerChoice === "scissors" &&
+            aiChoice === "paper"
+        )
+
+    ) {
+
+        playerScore++;
+
+        streak++;
+
+
+        resultTitle.textContent =
+            "🔥 YOU WIN!";
+
+        resultSub.textContent =
+            capitalize(playerChoice) +
+            " beats " +
+            capitalize(aiChoice);
+
+
+    }
+
+    else {
+
+        aiScore++;
+
+        streak = 0;
+
+
+        resultTitle.textContent =
+            "🤖 AI WINS";
+
+        resultSub.textContent =
+            capitalize(aiChoice) +
+            " beats " +
+            capitalize(playerChoice);
+
+    }
+
+
+    document.getElementById(
+        "playerScore"
+    ).textContent =
+        playerScore;
+
+
+    document.getElementById(
+        "aiScore"
+    ).textContent =
+        aiScore;
+
+
+    document.getElementById(
+        "streak"
+    ).textContent =
+        streak;
+
+}
+
+
+function capitalize(text) {
+
+    return text.charAt(0).toUpperCase()
+        + text.slice(1);
+
+}
+
+
+function resetGame() {
+
+    playerScore = 0;
+
+    aiScore = 0;
+
+    streak = 0;
+
+
+    document.getElementById(
+        "playerScore"
+    ).textContent = "0";
+
+
+    document.getElementById(
+        "aiScore"
+    ).textContent = "0";
+
+
+    document.getElementById(
+        "streak"
+    ).textContent = "0";
+
+
+    document.getElementById(
+        "playerChoice"
+    ).textContent = "❔";
+
+
+    document.getElementById(
+        "aiChoice"
+    ).textContent = "❔";
+
+
+    document.getElementById(
+        "resultTitle"
+    ).textContent =
+        "Make your move";
+
+
+    document.getElementById(
+        "resultSub"
+    ).textContent =
+        "Choose Rock, Paper or Scissors";
+
+}
+
+
+</script>
+
+
+</body>
+</html>

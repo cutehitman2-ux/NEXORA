@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Snake Reborn | NEXORA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #070709;
+            color: white;
+            font-family: Arial, sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-container {
+            width: min(95%, 650px);
+            text-align: center;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+        .back {
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+
+        .score-box {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+        .score {
+            background: #111116;
+            border: 1px solid #29292f;
+
+            padding: 12px 25px;
+            border-radius: 10px;
+        }
+
+        .score span {
+            display: block;
+            color: #8d8d98;
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .score strong {
+            font-size: 22px;
+            color: #b8ff2c;
+        }
+
+        canvas {
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 1 / 1;
+
+            background: #0d0d10;
+
+            border: 2px solid #25252b;
+            border-radius: 15px;
+
+            box-shadow:
+                0 0 50px rgba(184, 255, 44, .08);
+        }
+
+        .controls {
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            background: #b8ff2c;
+            color: #050505;
+
+            padding: 13px 25px;
+
+            border-radius: 9px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.04);
+        }
+
+        .message {
+            margin-top: 15px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .mobile-controls {
+            margin: 25px auto 0;
+
+            width: 180px;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .mobile-controls button {
+            background: #15151a;
+            color: white;
+
+            border: 1px solid #29292f;
+
+            padding: 12px;
+        }
+
+        .up {
+            grid-column: 2;
+        }
+
+        .left {
+            grid-column: 1;
+        }
+
+        .down {
+            grid-column: 2;
+        }
+
+        .right {
+            grid-column: 3;
+            grid-row: 2;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game-container">
+
+    <div class="top">
+
+        <a href="../index.html" class="back">
+            ← Back
+        </a>
+
+        <h1>🐍 Snake Reborn</h1>
+
+        <div></div>
+
+    </div>
+
+
+    <div class="score-box">
+
+        <div class="score">
+            <span>SCORE</span>
+            <strong id="score">0</strong>
+        </div>
+
+        <div class="score">
+            <span>BEST</span>
+            <strong id="best">0</strong>
+        </div>
+
+    </div>
+
+
+    <canvas id="game" width="500" height="500"></canvas>
+
+
+    <div class="controls">
+
+        <button onclick="restartGame()">
+            RESTART GAME
+        </button>
+
+        <p class="message">
+            Use Arrow Keys / WASD to move
+        </p>
+
+    </div>
+
+
+    <div class="mobile-controls">
+
+        <button class="up" onclick="changeDirection('up')">
+            ↑
+        </button>
+
+        <button class="left" onclick="changeDirection('left')">
+            ←
+        </button>
+
+        <button class="down" onclick="changeDirection('down')">
+            ↓
+        </button>
+
+        <button class="right" onclick="changeDirection('right')">
+            →
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const canvas =
+    document.getElementById("game");
+
+const ctx =
+    canvas.getContext("2d");
+
+
+const scoreElement =
+    document.getElementById("score");
+
+const bestElement =
+    document.getElementById("best");
+
+
+const grid = 25;
+
+const tileCount =
+    canvas.width / grid;
+
+
+let snake;
+
+let food;
+
+let dx;
+
+let dy;
+
+let score;
+
+let gameLoop;
+
+let gameOver = false;
+
+
+let best =
+    Number(localStorage.getItem("snakeBest")) || 0;
+
+bestElement.textContent = best;
+
+
+function restartGame() {
+
+    snake = [
+        {
+            x: 10,
+            y: 10
+        }
+    ];
+
+    dx = 1;
+    dy = 0;
+
+    score = 0;
+
+    gameOver = false;
+
+    scoreElement.textContent = score;
+
+    createFood();
+
+    clearInterval(gameLoop);
+
+    gameLoop =
+        setInterval(drawGame, 100);
+
+}
+
+
+function createFood() {
+
+    food = {
+
+        x: Math.floor(
+            Math.random() * tileCount
+        ),
+
+        y: Math.floor(
+            Math.random() * tileCount
+        )
+
+    };
+
+
+    const onSnake =
+        snake.some(part =>
+            part.x === food.x &&
+            part.y === food.y
+        );
+
+
+    if (onSnake) {
+
+        createFood();
+
+    }
+
+}
+
+
+function drawGame() {
+
+    if (gameOver) {
+        return;
+    }
+
+
+    const head = {
+
+        x: snake[0].x + dx,
+
+        y: snake[0].y + dy
+
+    };
+
+
+    // Wall collision
+
+    if (
+
+        head.x < 0 ||
+
+        head.x >= tileCount ||
+
+        head.y < 0 ||
+
+        head.y >= tileCount
+
+    ) {
+
+        endGame();
+
+        return;
+
+    }
+
+
+    // Body collision
+
+    for (
+        let i = 0;
+        i < snake.length;
+        i++
+    ) {
+
+        if (
+
+            head.x === snake[i].x &&
+
+            head.y === snake[i].y
+
+        ) {
+
+            endGame();
+
+            return;
+
+        }
+
+    }
+
+
+    snake.unshift(head);
+
+
+    // Food
+
+    if (
+
+        head.x === food.x &&
+
+        head.y === food.y
+
+    ) {
+
+        score++;
+
+        scoreElement.textContent =
+            score;
+
+        if (score > best) {
+
+            best = score;
+
+            bestElement.textContent =
+                best;
+
+            localStorage.setItem(
+                "snakeBest",
+                best
+            );
+
+        }
+
+        createFood();
+
+    } else {
+
+        snake.pop();
+
+    }
+
+
+    drawCanvas();
+
+}
+
+
+function drawCanvas() {
+
+    // Background
+
+    ctx.fillStyle = "#0d0d10";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    // Grid
+
+    ctx.strokeStyle =
+        "rgba(255,255,255,.035)";
+
+    for (
+        let i = 0;
+        i <= tileCount;
+        i++
+    ) {
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            i * grid,
+            0
+        );
+
+        ctx.lineTo(
+            i * grid,
+            canvas.height
+        );
+
+        ctx.stroke();
+
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            0,
+            i * grid
+        );
+
+        ctx.lineTo(
+            canvas.width,
+            i * grid
+        );
+
+        ctx.stroke();
+
+    }
+
+
+    // Food
+
+    ctx.fillStyle = "#ff4757";
+
+    ctx.beginPath();
+
+    ctx.arc(
+
+        food.x * grid + grid / 2,
+
+        food.y * grid + grid / 2,
+
+        grid / 2.7,
+
+        0,
+
+        Math.PI * 2
+
+    );
+
+    ctx.fill();
+
+
+    // Snake
+
+    snake.forEach((part, index) => {
+
+        ctx.fillStyle =
+            index === 0
+                ? "#d7ff55"
+                : "#8fca20";
+
+
+        ctx.beginPath();
+
+        ctx.roundRect(
+
+            part.x * grid + 2,
+
+            part.y * grid + 2,
+
+            grid - 4,
+
+            grid - 4,
+
+            6
+
+        );
+
+        ctx.fill();
+
+    });
+
+}
+
+
+function endGame() {
+
+    gameOver = true;
+
+    clearInterval(gameLoop);
+
+
+    ctx.fillStyle =
+        "rgba(0,0,0,.65)";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    ctx.fillStyle = "white";
+
+    ctx.textAlign = "center";
+
+    ctx.font =
+        "bold 42px Arial";
+
+    ctx.fillText(
+        "GAME OVER",
+        canvas.width / 2,
+        canvas.height / 2 - 15
+    );
+
+
+    ctx.font =
+        "18px Arial";
+
+    ctx.fillStyle = "#b8ff2c";
+
+    ctx.fillText(
+        "Press Restart",
+        canvas.width / 2,
+        canvas.height / 2 + 25
+    );
+
+}
+
+
+function changeDirection(direction) {
+
+    if (
+        direction === "up" &&
+        dy !== 1
+    ) {
+
+        dx = 0;
+        dy = -1;
+
+    }
+
+
+    if (
+        direction === "down" &&
+        dy !== -1
+    ) {
+
+        dx = 0;
+        dy = 1;
+
+    }
+
+
+    if (
+        direction === "left" &&
+        dx !== 1
+    ) {
+
+        dx = -1;
+        dy = 0;
+
+    }
+
+
+    if (
+        direction === "right" &&
+        dx !== -1
+    ) {
+
+        dx = 1;
+        dy = 0;
+
+    }
+
+}
+
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        switch (event.key.toLowerCase()) {
+
+            case "arrowup":
+            case "w":
+
+                changeDirection("up");
+                break;
+
+
+            case "arrowdown":
+            case "s":
+
+                changeDirection("down");
+                break;
+
+
+            case "arrowleft":
+            case "a":
+
+                changeDirection("left");
+                break;
+
+
+            case "arrowright":
+            case "d":
+
+                changeDirection("right");
+                break;
+
+        }
+
+    }
+);
+
+
+restartGame();
+
+</script>
+
+</body>
+</html>

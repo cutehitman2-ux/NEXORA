@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grid Wars | NEXORA</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at 50% 20%,
+                    #241b55,
+                    transparent 35%
+                ),
+                #070709;
+
+            color: white;
+
+            font-family: Arial, sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 25px;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 600px;
+
+            text-align: center;
+        }
+
+        /* TOP */
+
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 30px;
+        }
+
+        .back {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        h1 {
+            font-size: 30px;
+
+            background: linear-gradient(
+                90deg,
+                #ffffff,
+                #8f7cff
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* STATUS */
+
+        .status {
+            margin-bottom: 20px;
+
+            color: #aaa;
+
+            font-size: 15px;
+        }
+
+        #turn {
+            color: #b8ff2c;
+            font-weight: bold;
+        }
+
+        /* SCORE */
+
+        .scoreboard {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 10px;
+
+            margin-bottom: 25px;
+        }
+
+        .score-card {
+            background: rgba(255,255,255,.04);
+
+            border: 1px solid
+                rgba(255,255,255,.08);
+
+            border-radius: 12px;
+
+            padding: 15px;
+        }
+
+        .score-card span {
+            display: block;
+
+            color: #777;
+
+            font-size: 11px;
+
+            margin-bottom: 7px;
+
+            letter-spacing: 1px;
+        }
+
+        .score-card strong {
+            font-size: 24px;
+        }
+
+        .player-score {
+            color: #b8ff2c;
+        }
+
+        .computer-score {
+            color: #8f7cff;
+        }
+
+        /* BOARD */
+
+        .board {
+            width: min(90vw, 450px);
+
+            aspect-ratio: 1 / 1;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 10px;
+
+            padding: 10px;
+
+            background: rgba(255,255,255,.025);
+
+            border: 1px solid
+                rgba(255,255,255,.08);
+
+            border-radius: 20px;
+        }
+
+        .cell {
+            border: 1px solid
+                rgba(255,255,255,.08);
+
+            background: #101014;
+
+            border-radius: 14px;
+
+            color: white;
+
+            font-size: clamp(45px, 10vw, 75px);
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .cell:hover:not(:disabled) {
+            background: #18181f;
+
+            border-color: #8f7cff;
+
+            transform: scale(.97);
+        }
+
+        .cell:disabled {
+            cursor: default;
+        }
+
+        .x {
+            color: #b8ff2c;
+
+            text-shadow:
+                0 0 25px
+                rgba(184,255,44,.35);
+        }
+
+        .o {
+            color: #8f7cff;
+
+            text-shadow:
+                0 0 25px
+                rgba(143,124,255,.35);
+        }
+
+        .winner {
+            background: #252b13 !important;
+
+            border-color:
+                #b8ff2c !important;
+        }
+
+        /* BUTTON */
+
+        .restart {
+            margin-top: 25px;
+
+            padding: 13px 25px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #b8ff2c;
+
+            color: #050505;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .restart:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 30px
+                rgba(184,255,44,.18);
+        }
+
+        .message {
+            margin-top: 15px;
+
+            color: #666;
+
+            font-size: 12px;
+        }
+
+        @media(max-width:500px) {
+
+            body {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .board {
+                gap: 7px;
+                padding: 7px;
+            }
+
+            .cell {
+                border-radius: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="game-container">
+
+
+    <!-- TOP -->
+
+    <div class="top">
+
+        <a
+            href="../index.html"
+            class="back"
+        >
+            ← Back
+        </a>
+
+        <h1>
+            GRID WARS
+        </h1>
+
+        <div style="width:45px;"></div>
+
+    </div>
+
+
+    <!-- STATUS -->
+
+    <div class="status">
+
+        <span id="turn">
+            Your Turn
+        </span>
+
+    </div>
+
+
+    <!-- SCORE -->
+
+    <div class="scoreboard">
+
+        <div class="score-card">
+
+            <span>
+                YOU
+            </span>
+
+            <strong
+                id="playerScore"
+                class="player-score"
+            >
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="score-card">
+
+            <span>
+                DRAWS
+            </span>
+
+            <strong id="drawScore">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="score-card">
+
+            <span>
+                COMPUTER
+            </span>
+
+            <strong
+                id="computerScore"
+                class="computer-score"
+            >
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOARD -->
+
+    <div
+        class="board"
+        id="board"
+    >
+
+        <button
+            class="cell"
+            data-index="0"
+        ></button>
+
+        <button
+            class="cell"
+            data-index="1"
+        ></button>
+
+        <button
+            class="cell"
+            data-index="2"
+        ></button>
+
+        <button
+            class="cell"
+            data-index="3"
+        ></button>
+
+        <button
+            class="cell"
+            data-index="4"
+        ></button>
+
+        <button
+            class="cell"
+            data-index="5"
+        ></button>
+
+        <button
+            class="cell"
+            data-index="6"
+        ></button>
+
+        <button
+            class="cell"
+            data-index="7"
+        ></button>
+
+        <button
+            class="cell"
+            data-index="8"
+        ></button>
+
+    </div>
+
+
+    <!-- RESTART -->
+
+    <button
+        class="restart"
+        onclick="restartGame()"
+    >
+        NEW ROUND
+    </button>
+
+
+    <p class="message">
+        You are X · Computer is O
+    </p>
+
+
+</div>
+
+
+<script>
+
+
+const cells =
+    document.querySelectorAll(".cell");
+
+
+const turnText =
+    document.getElementById("turn");
+
+
+const playerScoreElement =
+    document.getElementById("playerScore");
+
+
+const computerScoreElement =
+    document.getElementById("computerScore");
+
+
+const drawScoreElement =
+    document.getElementById("drawScore");
+
+
+let board = [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+];
+
+
+let gameActive = true;
+
+let playerScore = 0;
+
+let computerScore = 0;
+
+let drawScore = 0;
+
+
+const winningPatterns = [
+
+    [0, 1, 2],
+
+    [3, 4, 5],
+
+    [6, 7, 8],
+
+    [0, 3, 6],
+
+    [1, 4, 7],
+
+    [2, 5, 8],
+
+    [0, 4, 8],
+
+    [2, 4, 6]
+
+];
+
+
+cells.forEach(cell => {
+
+    cell.addEventListener(
+        "click",
+        playerMove
+    );
+
+});
+
+
+function playerMove(event) {
+
+    if (!gameActive) {
+        return;
+    }
+
+
+    const index =
+        Number(
+            event.target.dataset.index
+        );
+
+
+    if (board[index] !== "") {
+        return;
+    }
+
+
+    board[index] = "X";
+
+    event.target.textContent = "X";
+
+    event.target.classList.add("x");
+
+    event.target.disabled = true;
+
+
+    const result =
+        checkWinner();
+
+
+    if (result) {
+
+        finishGame(result);
+
+        return;
+
+    }
+
+
+    turnText.textContent =
+        "Computer Thinking...";
+
+
+    gameActive = false;
+
+
+    setTimeout(
+        computerMove,
+        500
+    );
+
+}
+
+
+function computerMove() {
+
+    const emptyCells =
+        board
+            .map(
+                (value, index) =>
+                    value === ""
+                        ? index
+                        : null
+            )
+            .filter(
+                index =>
+                    index !== null
+            );
+
+
+    if (emptyCells.length === 0) {
+
+        gameActive = true;
+
+        return;
+
+    }
+
+
+    /*
+        COMPUTER INTELLIGENCE
+
+        First try to win.
+    */
+
+    let move =
+        findBestMove("O");
+
+
+    /*
+        If player is about to win,
+        block them.
+    */
+
+    if (move === -1) {
+
+        move =
+            findBestMove("X");
+
+    }
+
+
+    /*
+        Otherwise prefer center.
+    */
+
+    if (
+        move === -1 &&
+        board[4] === ""
+    ) {
+
+        move = 4;
+
+    }
+
+
+    /*
+        Otherwise random empty cell.
+    */
+
+    if (move === -1) {
+
+        move =
+            emptyCells[
+                Math.floor(
+                    Math.random() *
+                    emptyCells.length
+                )
+            ];
+
+    }
+
+
+    board[move] = "O";
+
+
+    cells[move].textContent = "O";
+
+    cells[move].classList.add("o");
+
+    cells[move].disabled = true;
+
+
+    const result =
+        checkWinner();
+
+
+    if (result) {
+
+        finishGame(result);
+
+        return;
+
+    }
+
+
+    gameActive = true;
+
+    turnText.textContent =
+        "Your Turn";
+
+}
+
+
+function findBestMove(player) {
+
+    for (
+        let pattern of winningPatterns
+    ) {
+
+        const values =
+            pattern.map(
+                index =>
+                    board[index]
+            );
+
+
+        const playerCount =
+            values.filter(
+                value =>
+                    value === player
+            ).length;
+
+
+        const emptyCount =
+            values.filter(
+                value =>
+                    value === ""
+            ).length;
+
+
+        if (
+            playerCount === 2 &&
+            emptyCount === 1
+        ) {
+
+            return pattern.find(
+                index =>
+                    board[index] === ""
+            );
+
+        }
+
+    }
+
+
+    return -1;
+
+}
+
+
+function checkWinner() {
+
+    for (
+        let pattern of winningPatterns
+    ) {
+
+        const a = pattern[0];
+
+        const b = pattern[1];
+
+        const c = pattern[2];
+
+
+        if (
+
+            board[a] !== "" &&
+
+            board[a] === board[b] &&
+
+            board[a] === board[c]
+
+        ) {
+
+            return {
+                winner: board[a],
+                pattern: pattern
+            };
+
+        }
+
+    }
+
+
+    if (
+        board.every(
+            cell => cell !== ""
+        )
+    ) {
+
+        return {
+            winner: "draw",
+            pattern: []
+        };
+
+    }
+
+
+    return null;
+
+}
+
+
+function finishGame(result) {
+
+    gameActive = false;
+
+
+    if (
+        result.winner === "X"
+    ) {
+
+        playerScore++;
+
+        playerScoreElement.textContent =
+            playerScore;
+
+        turnText.textContent =
+            "🎉 You Win!";
+
+    }
+
+
+    else if (
+        result.winner === "O"
+    ) {
+
+        computerScore++;
+
+        computerScoreElement.textContent =
+            computerScore;
+
+        turnText.textContent =
+            "🤖 Computer Wins!";
+
+    }
+
+
+    else {
+
+        drawScore++;
+
+        drawScoreElement.textContent =
+            drawScore;
+
+        turnText.textContent =
+            "🤝 It's a Draw!";
+
+    }
+
+
+    result.pattern.forEach(
+        index => {
+
+            cells[index]
+                .classList
+                .add("winner");
+
+        }
+    );
+
+}
+
+
+function restartGame() {
+
+    board = [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+    ];
+
+
+    gameActive = true;
+
+
+    cells.forEach(cell => {
+
+        cell.textContent = "";
+
+        cell.disabled = false;
+
+        cell.classList.remove(
+            "x",
+            "o",
+            "winner"
+        );
+
+    });
+
+
+    turnText.textContent =
+        "Your Turn";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Neon Dodge | NEXORA</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    min-height:100vh;
+    background:
+    radial-gradient(circle at 50% 10%,#35104b,transparent 40%),
+    #070709;
+    color:#fff;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:650px;
+    text-align:center;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.back{
+    color:#888;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.back:hover{color:#fff}
+
+.logo{
+    font-size:27px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.badge{
+    display:inline-block;
+    padding:7px 12px;
+    border-radius:20px;
+    background:rgba(232,60,255,.08);
+    border:1px solid rgba(232,60,255,.25);
+    color:#e83cff;
+    font-size:10px;
+    letter-spacing:2px;
+    margin-bottom:12px;
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    color:#777;
+    font-size:13px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin:22px 0;
+}
+
+.stat{
+    padding:14px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+}
+
+.stat span{
+    display:block;
+    color:#666;
+    font-size:9px;
+    letter-spacing:1.5px;
+    margin-bottom:6px;
+}
+
+.stat strong{font-size:21px}
+
+#score{color:#b8ff2c}
+#best{color:#4da8ff}
+#level{color:#e83cff}
+
+.game-wrap{
+    position:relative;
+    width:min(92vw,520px);
+    margin:auto;
+}
+
+canvas{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:16px;
+    border:1px solid rgba(232,60,255,.3);
+    background:#09090d;
+    box-shadow:0 0 35px rgba(232,60,255,.1);
+    touch-action:none;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,.55);
+    backdrop-filter:blur(5px);
+    border-radius:16px;
+}
+
+.overlay.hidden{display:none}
+
+.box{
+    width:min(88%,340px);
+    padding:32px 22px;
+    background:#111116;
+    border:1px solid rgba(232,60,255,.35);
+    border-radius:18px;
+    box-shadow:0 0 35px rgba(232,60,255,.15);
+}
+
+.emoji{
+    font-size:55px;
+    margin-bottom:10px;
+}
+
+.box h2{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.box p{
+    color:#888;
+    font-size:13px;
+    line-height:1.7;
+}
+
+.start{
+    margin-top:20px;
+    padding:13px 28px;
+    border:0;
+    border-radius:9px;
+    background:#e83cff;
+    color:#fff;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.start:hover{
+    box-shadow:0 8px 25px rgba(232,60,255,.3);
+    transform:translateY(-2px);
+}
+
+.message{
+    min-height:40px;
+    margin-top:15px;
+    color:#777;
+    font-size:13px;
+}
+
+.actions{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+
+.button{
+    padding:11px 20px;
+    border-radius:9px;
+    border:1px solid rgba(255,255,255,.1);
+    background:transparent;
+    color:#aaa;
+    cursor:pointer;
+}
+
+.button:hover{
+    color:#fff;
+    border-color:#555;
+}
+
+@media(max-width:500px){
+    body{padding:14px}
+    h1{font-size:32px}
+    .logo{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">
+        <a href="../index.html" class="back">← Back</a>
+        <div class="logo">NEXORA</div>
+        <div style="width:45px"></div>
+    </div>
+
+    <span class="badge">NEON ARCADE</span>
+
+    <h1>Neon Dodge.</h1>
+
+    <p class="subtitle">
+        Dodge the falling neon blocks. Survive as long as possible.
+    </p>
+
+    <div class="stats">
+
+        <div class="stat">
+            <span>SCORE</span>
+            <strong id="score">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>BEST</span>
+            <strong id="best">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>LEVEL</span>
+            <strong id="level">1</strong>
+        </div>
+
+    </div>
+
+    <div class="game-wrap">
+
+        <canvas
+            id="game"
+            width="480"
+            height="650">
+        </canvas>
+
+        <div class="overlay" id="overlay">
+
+            <div class="box">
+
+                <div class="emoji" id="emoji">⚡</div>
+
+                <h2 id="title">Neon Dodge</h2>
+
+                <p id="text">
+                    Move left and right to avoid
+                    the falling neon blocks.
+                </p>
+
+                <button class="start" id="start">
+                    START GAME
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="message" id="message">
+        Use ← → or A / D to move
+    </div>
+
+    <div class="actions">
+        <button class="button" id="restart">
+            RESTART
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+const scoreEl=document.getElementById("score");
+const bestEl=document.getElementById("best");
+const levelEl=document.getElementById("level");
+
+const overlay=document.getElementById("overlay");
+const titleEl=document.getElementById("title");
+const textEl=document.getElementById("text");
+const emojiEl=document.getElementById("emoji");
+
+const startBtn=document.getElementById("start");
+const restartBtn=document.getElementById("restart");
+const message=document.getElementById("message");
+
+const W=canvas.width;
+const H=canvas.height;
+
+let player;
+let obstacles=[];
+let particles=[];
+
+let score=0;
+let level=1;
+
+let best=Number(localStorage.getItem("neonDodgeBest"))||0;
+
+let running=false;
+let lastTime=0;
+let spawnTimer=0;
+
+let left=false;
+let right=false;
+
+bestEl.textContent=best;
+
+
+/* PLAYER */
+
+function resetPlayer(){
+
+    player={
+        x:W/2-22,
+        y:H-80,
+        width:44,
+        height:25,
+        speed:6
+    };
+
+}
+
+
+/* RESET */
+
+function resetGame(){
+
+    score=0;
+    level=1;
+
+    obstacles=[];
+    particles=[];
+
+    spawnTimer=0;
+
+    scoreEl.textContent=0;
+    levelEl.textContent=1;
+
+    resetPlayer();
+
+    draw();
+
+}
+
+
+/* START */
+
+function startGame(){
+
+    resetGame();
+
+    running=true;
+
+    overlay.classList.add("hidden");
+
+    message.textContent=
+        "Dodge everything!";
+
+    lastTime=performance.now();
+
+    requestAnimationFrame(loop);
+
+}
+
+
+/* OBSTACLE */
+
+function spawnObstacle(){
+
+    const size=
+        22+Math.random()*30;
+
+    obstacles.push({
+
+        x:Math.random()*(W-size),
+
+        y:-size,
+
+        width:size,
+
+        height:size,
+
+        speed:
+            2.5+
+            Math.random()*2+
+            level*.35,
+
+        rotation:Math.random()*Math.PI,
+
+        rotationSpeed:
+            (Math.random()-.5)*.08
+
+    });
+
+}
+
+
+/* PARTICLES */
+
+function createParticles(x,y){
+
+    for(let i=0;i<18;i++){
+
+        particles.push({
+
+            x:x,
+
+            y:y,
+
+            vx:(Math.random()-.5)*6,
+
+            vy:(Math.random()-.5)*6,
+
+            life:1,
+
+            size:2+Math.random()*4
+
+        });
+
+    }
+
+}
+
+
+/* COLLISION */
+
+function collision(a,b){
+
+    return(
+        a.x < b.x+b.width &&
+        a.x+a.width > b.x &&
+        a.y < b.y+b.height &&
+        a.y+a.height > b.y
+    );
+
+}
+
+
+/* UPDATE */
+
+function update(delta){
+
+    const factor=delta/16.67;
+
+    /* PLAYER */
+
+    if(left){
+
+        player.x-=player.speed*factor;
+
+    }
+
+    if(right){
+
+        player.x+=player.speed*factor;
+
+    }
+
+    if(player.x<0)
+        player.x=0;
+
+    if(player.x+player.width>W)
+        player.x=W-player.width;
+
+
+    /* SPAWN */
+
+    spawnTimer+=delta;
+
+    const spawnRate=
+        Math.max(
+            250,
+            700-level*35
+        );
+
+    if(spawnTimer>=spawnRate){
+
+        spawnObstacle();
+
+        spawnTimer=0;
+
+    }
+
+
+    /* OBSTACLES */
+
+    for(let i=obstacles.length-1;i>=0;i--){
+
+        const o=obstacles[i];
+
+        o.y+=o.speed*factor;
+
+        o.rotation+=o.rotationSpeed*factor;
+
+
+        if(collision(player,o)){
+
+            endGame();
+
+            return;
+
+        }
+
+
+        if(o.y>H+50){
+
+            obstacles.splice(i,1);
+
+            score++;
+
+            scoreEl.textContent=score;
+
+            const newLevel=
+                Math.floor(score/10)+1;
+
+            if(newLevel!==level){
+
+                level=newLevel;
+
+                levelEl.textContent=level;
+
+                message.textContent=
+                    "LEVEL "+level+" — SPEED UP!";
+
+            }
+
+            if(score>best){
+
+                best=score;
+
+                bestEl.textContent=best;
+
+                localStorage.setItem(
+                    "neonDodgeBest",
+                    best
+                );
+
+            }
+
+        }
+
+    }
+
+
+    /* PARTICLES */
+
+    for(let i=particles.length-1;i>=0;i--){
+
+        const p=particles[i];
+
+        p.x+=p.vx*factor;
+        p.y+=p.vy*factor;
+
+        p.life-=.035*factor;
+
+        if(p.life<=0){
+
+            particles.splice(i,1);
+
+        }
+
+    }
+
+}
+
+
+/* BACKGROUND */
+
+function drawBackground(){
+
+    const gradient=
+        ctx.createLinearGradient(
+            0,0,0,H
+        );
+
+    gradient.addColorStop(
+        0,
+        "#16091e"
+    );
+
+    gradient.addColorStop(
+        1,
+        "#050509"
+    );
+
+    ctx.fillStyle=gradient;
+
+    ctx.fillRect(0,0,W,H);
+
+
+    /* GRID */
+
+    ctx.strokeStyle=
+        "rgba(232,60,255,.055)";
+
+    ctx.lineWidth=1;
+
+    for(let x=0;x<W;x+=40){
+
+        ctx.beginPath();
+
+        ctx.moveTo(x,0);
+        ctx.lineTo(x,H);
+
+        ctx.stroke();
+
+    }
+
+    for(let y=0;y<H;y+=40){
+
+        ctx.beginPath();
+
+        ctx.moveTo(0,y);
+        ctx.lineTo(W,y);
+
+        ctx.stroke();
+
+    }
+
+
+    /* NEON DOTS */
+
+    ctx.fillStyle=
+        "rgba(184,255,44,.3)";
+
+    for(let i=0;i<25;i++){
+
+        const x=(i*97)%W;
+        const y=(i*53)%H;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            x,
+            y,
+            1.5,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+
+    }
+
+}
+
+
+/* DRAW PLAYER */
+
+function drawPlayer(){
+
+    ctx.save();
+
+    ctx.shadowBlur=25;
+    ctx.shadowColor="#e83cff";
+
+    const gradient=
+        ctx.createLinearGradient(
+            player.x,
+            player.y,
+            player.x,
+            player.y+player.height
+        );
+
+    gradient.addColorStop(
+        0,
+        "#ffffff"
+    );
+
+    gradient.addColorStop(
+        1,
+        "#e83cff"
+    );
+
+    ctx.fillStyle=gradient;
+
+    ctx.beginPath();
+
+    ctx.roundRect(
+        player.x,
+        player.y,
+        player.width,
+        player.height,
+        8
+    );
+
+    ctx.fill();
+
+    ctx.shadowBlur=0;
+
+    /* Core */
+
+    ctx.fillStyle="#b8ff2c";
+
+    ctx.fillRect(
+        player.x+15,
+        player.y+7,
+        14,
+        6
+    );
+
+    ctx.restore();
+
+}
+
+
+/* DRAW OBSTACLES */
+
+function drawObstacles(){
+
+    obstacles.forEach(o=>{
+
+        ctx.save();
+
+        ctx.translate(
+            o.x+o.width/2,
+            o.y+o.height/2
+        );
+
+        ctx.rotate(o.rotation);
+
+        ctx.shadowBlur=22;
+        ctx.shadowColor="#e83cff";
+
+        const gradient=
+            ctx.createLinearGradient(
+                -o.width/2,
+                -o.height/2,
+                o.width/2,
+                o.height/2
+            );
+
+        gradient.addColorStop(
+            0,
+            "#e83cff"
+        );
+
+        gradient.addColorStop(
+            1,
+            "#5d1670"
+        );
+
+        ctx.fillStyle=gradient;
+
+        ctx.fillRect(
+            -o.width/2,
+            -o.height/2,
+            o.width,
+            o.height
+        );
+
+        ctx.strokeStyle=
+            "rgba(255,255,255,.25)";
+
+        ctx.strokeRect(
+            -o.width/2,
+            -o.height/2,
+            o.width,
+            o.height
+        );
+
+        ctx.restore();
+
+    });
+
+}
+
+
+/* PARTICLES */
+
+function drawParticles(){
+
+    particles.forEach(p=>{
+
+        ctx.globalAlpha=p.life;
+
+        ctx.fillStyle="#b8ff2c";
+
+        ctx.fillRect(
+            p.x,
+            p.y,
+            p.size,
+            p.size
+        );
+
+    });
+
+    ctx.globalAlpha=1;
+
+}
+
+
+/* DRAW */
+
+function draw(){
+
+    drawBackground();
+
+    drawObstacles();
+
+    drawParticles();
+
+    drawPlayer();
+
+}
+
+
+/* LOOP */
+
+function loop(time){
+
+    if(!running)return;
+
+    const delta=
+        Math.min(
+            time-lastTime,
+            40
+        );
+
+    lastTime=time;
+
+    update(delta);
+
+    draw();
+
+    if(running){
+
+        requestAnimationFrame(loop);
+
+    }
+
+}
+
+
+/* GAME OVER */
+
+function endGame(){
+
+    running=false;
+
+    createParticles(
+        player.x+player.width/2,
+        player.y+player.height/2
+    );
+
+    draw();
+
+    emojiEl.textContent="💥";
+
+    titleEl.textContent="SYSTEM CRASH";
+
+    textEl.textContent=
+        `Score: ${score} • Level: ${level} • Best: ${best}`;
+
+    startBtn.textContent="PLAY AGAIN";
+
+    overlay.classList.remove("hidden");
+
+    message.textContent=
+        "You hit a neon block!";
+
+}
+
+
+/* KEYBOARD */
+
+document.addEventListener(
+    "keydown",
+    e=>{
+
+        if(
+            e.key==="ArrowLeft" ||
+            e.key.toLowerCase()==="a"
+        ){
+
+            left=true;
+
+        }
+
+        if(
+            e.key==="ArrowRight" ||
+            e.key.toLowerCase()==="d"
+        ){
+
+            right=true;
+
+        }
+
+        if(e.code==="Space"){
+
+            e.preventDefault();
+
+            if(!running)
+                startGame();
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keyup",
+    e=>{
+
+        if(
+            e.key==="ArrowLeft" ||
+            e.key.toLowerCase()==="a"
+        ){
+
+            left=false;
+
+        }
+
+        if(
+            e.key==="ArrowRight" ||
+            e.key.toLowerCase()==="d"
+        ){
+
+            right=false;
+
+        }
+
+    }
+);
+
+
+/* MOBILE TOUCH */
+
+canvas.addEventListener(
+    "pointermove",
+    e=>{
+
+        if(!running)return;
+
+        const rect=
+            canvas.getBoundingClientRect();
+
+        const scale=
+            W/rect.width;
+
+        player.x=
+            (e.clientX-rect.left)*scale
+            -player.width/2;
+
+        if(player.x<0)
+            player.x=0;
+
+        if(
+            player.x+player.width>W
+        ){
+
+            player.x=
+                W-player.width;
+
+        }
+
+    }
+);
+
+
+canvas.addEventListener(
+    "pointerdown",
+    e=>{
+
+        if(!running){
+
+            startGame();
+
+        }
+
+    }
+);
+
+
+/* BUTTONS */
+
+startBtn.addEventListener(
+    "click",
+    startGame
+);
+
+restartBtn.addEventListener(
+    "click",
+    ()=>{
+
+        resetGame();
+
+        emojiEl.textContent="⚡";
+
+        titleEl.textContent="Neon Dodge";
+
+        textEl.textContent=
+            "Move left and right to avoid the falling neon blocks.";
+
+        startBtn.textContent="START GAME";
+
+        overlay.classList.remove(
+            "hidden"
+        );
+
+    }
+);
+
+
+/* INIT */
+
+resetGame();
+
+</script>
+
+</body>
+</html>

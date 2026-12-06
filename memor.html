@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Memory Flux | NEXORA</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            #35104b,
+            transparent 38%
+        ),
+        #070709;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+}
+
+
+/* TOP */
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+.back {
+    color: #888;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back:hover {
+    color: white;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+/* HEADER */
+
+.badge {
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background: rgba(232,60,255,.08);
+
+    border: 1px solid
+        rgba(232,60,255,.25);
+
+    color: #e83cff;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 13px;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 13px;
+}
+
+
+/* STATS */
+
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+
+    margin: 25px 0;
+}
+
+.stat {
+    padding: 14px;
+
+    background: rgba(255,255,255,.04);
+
+    border: 1px solid
+        rgba(255,255,255,.08);
+
+    border-radius: 12px;
+}
+
+.stat span {
+    display: block;
+
+    color: #666;
+
+    font-size: 9px;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 6px;
+}
+
+.stat strong {
+    font-size: 21px;
+}
+
+#moves {
+    color: #e83cff;
+}
+
+#timer {
+    color: #4da8ff;
+}
+
+#score {
+    color: #b8ff2c;
+}
+
+
+/* BOARD */
+
+.board {
+    width: min(90vw, 520px);
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 10px;
+}
+
+
+/* CARD */
+
+.card {
+    aspect-ratio: 1 / 1;
+
+    perspective: 700px;
+
+    cursor: pointer;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+
+    transition:
+        transform .45s;
+
+    transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner,
+.card.matched .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 13px;
+
+    backface-visibility: hidden;
+
+    -webkit-backface-visibility: hidden;
+}
+
+.card-front {
+
+    background:
+        linear-gradient(
+            145deg,
+            #19121d,
+            #0d0d11
+        );
+
+    border: 1px solid
+        rgba(232,60,255,.15);
+
+    color: #e83cff;
+
+    font-size: 28px;
+
+    font-weight: bold;
+}
+
+.card-front::after {
+    content: "✦";
+
+    opacity: .7;
+}
+
+.card-back {
+
+    background:
+        linear-gradient(
+            145deg,
+            #30113c,
+            #160b1b
+        );
+
+    border: 1px solid
+        rgba(232,60,255,.4);
+
+    transform: rotateY(180deg);
+
+    font-size: 35px;
+
+    box-shadow:
+        0 0 25px
+        rgba(232,60,255,.08);
+}
+
+.card.matched .card-back {
+
+    border-color: #b8ff2c;
+
+    box-shadow:
+        0 0 25px
+        rgba(184,255,44,.15);
+}
+
+
+/* BUTTONS */
+
+.actions {
+    margin-top: 25px;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+}
+
+.button {
+
+    padding: 12px 20px;
+
+    border-radius: 9px;
+
+    border: 1px solid
+        rgba(255,255,255,.1);
+
+    background: transparent;
+
+    color: #aaa;
+
+    cursor: pointer;
+}
+
+.button:hover {
+    color: white;
+
+    border-color: #555;
+}
+
+.new-game {
+    background: #e83cff;
+
+    color: white;
+
+    border: none;
+
+    font-weight: bold;
+}
+
+
+/* MESSAGE */
+
+.message {
+
+    min-height: 45px;
+
+    margin-top: 18px;
+
+    color: #888;
+
+    font-size: 13px;
+
+}
+
+.message strong {
+    color: #b8ff2c;
+}
+
+
+/* WIN */
+
+.win-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0,0,0,.78);
+
+    backdrop-filter: blur(12px);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    z-index: 100;
+}
+
+.win-screen.show {
+    display: flex;
+}
+
+.win-box {
+
+    width: min(90%, 400px);
+
+    padding: 40px 25px;
+
+    text-align: center;
+
+    background: #111116;
+
+    border: 1px solid
+        rgba(232,60,255,.3);
+
+    border-radius: 20px;
+
+}
+
+.win-box .emoji {
+    font-size: 60px;
+}
+
+.win-box h2 {
+    margin: 15px 0 8px;
+
+    font-size: 30px;
+}
+
+.win-box p {
+    color: #888;
+
+    line-height: 1.7;
+
+    font-size: 13px;
+}
+
+.win-box button {
+    margin-top: 20px;
+
+    padding: 13px 25px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #e83cff;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* MOBILE */
+
+@media(max-width:500px) {
+
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .board {
+        gap: 7px;
+    }
+
+    .card-front,
+    .card-back {
+        border-radius: 9px;
+    }
+
+    .card-back {
+        font-size: 27px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="game-container">
+
+
+    <!-- TOP -->
+
+    <div class="top">
+
+        <a
+            href="../index.html"
+            class="back"
+        >
+            ← Back
+        </a>
+
+        <div class="logo">
+            MEMORY FLUX
+        </div>
+
+        <div style="width:45px;"></div>
+
+    </div>
+
+
+    <span class="badge">
+        MEMORY CHALLENGE
+    </span>
+
+
+    <h1>
+        Match the Flux.
+    </h1>
+
+
+    <p class="subtitle">
+        Find all matching pairs using the fewest moves.
+    </p>
+
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <span>
+                MOVES
+            </span>
+
+            <strong id="moves">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="stat">
+
+            <span>
+                TIME
+            </span>
+
+            <strong id="timer">
+                00:00
+            </strong>
+
+        </div>
+
+
+        <div class="stat">
+
+            <span>
+                SCORE
+            </span>
+
+            <strong id="score">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOARD -->
+
+    <div
+        class="board"
+        id="board"
+    ></div>
+
+
+    <!-- MESSAGE -->
+
+    <div
+        class="message"
+        id="message"
+    >
+        Find the matching pairs.
+    </div>
+
+
+    <!-- ACTIONS -->
+
+    <div class="actions">
+
+        <button
+            class="button new-game"
+            onclick="newGame()"
+        >
+            NEW GAME
+        </button>
+
+        <button
+            class="button"
+            onclick="showBest()"
+        >
+            BEST SCORE
+        </button>
+
+    </div>
+
+
+</div>
+
+
+<!-- WIN SCREEN -->
+
+<div
+    class="win-screen"
+    id="winScreen"
+>
+
+    <div class="win-box">
+
+        <div class="emoji">
+            🧠
+        </div>
+
+        <h2>
+            Memory Master!
+        </h2>
+
+        <p id="winText">
+            You matched every pair.
+        </p>
+
+        <button
+            onclick="newGame()"
+        >
+            PLAY AGAIN
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+const symbols = [
+
+    "🚀",
+    "🎮",
+    "👾",
+    "⚡",
+    "🔥",
+    "💎",
+    "🧠",
+    "🌙"
+
+];
+
+
+let cards = [];
+
+let firstCard = null;
+
+let secondCard = null;
+
+let lockBoard = false;
+
+let moves = 0;
+
+let matches = 0;
+
+let score = 0;
+
+let seconds = 0;
+
+let timerInterval = null;
+
+let gameStarted = false;
+
+
+const board =
+    document.getElementById(
+        "board"
+    );
+
+
+const movesElement =
+    document.getElementById(
+        "moves"
+    );
+
+
+const timerElement =
+    document.getElementById(
+        "timer"
+    );
+
+
+const scoreElement =
+    document.getElementById(
+        "score"
+    );
+
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+
+function shuffle(array) {
+
+    for (
+        let i = array.length - 1;
+        i > 0;
+        i--
+    ) {
+
+        const j =
+            Math.floor(
+                Math.random() *
+                (i + 1)
+            );
+
+        [
+            array[i],
+            array[j]
+        ] =
+        [
+            array[j],
+            array[i]
+        ];
+
+    }
+
+    return array;
+
+}
+
+
+function newGame() {
+
+    clearInterval(timerInterval);
+
+    board.innerHTML = "";
+
+    firstCard = null;
+
+    secondCard = null;
+
+    lockBoard = false;
+
+    moves = 0;
+
+    matches = 0;
+
+    score = 0;
+
+    seconds = 0;
+
+    gameStarted = false;
+
+
+    movesElement.textContent = "0";
+
+    timerElement.textContent = "00:00";
+
+    scoreElement.textContent = "0";
+
+    message.textContent =
+        "Find the matching pairs.";
+
+
+    document
+        .getElementById("winScreen")
+        .classList.remove("show");
+
+
+    cards =
+        shuffle(
+            [
+                ...symbols,
+                ...symbols
+            ]
+        );
+
+
+    cards.forEach(
+        (symbol, index) => {
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+            card.className = "card";
+
+
+            card.dataset.symbol =
+                symbol;
+
+
+            card.innerHTML = `
+
+                <div class="card-inner">
+
+                    <div class="card-front"></div>
+
+                    <div class="card-back">
+                        ${symbol}
+                    </div>
+
+                </div>
+
+            `;
+
+
+            card.addEventListener(
+                "click",
+                flipCard
+            );
+
+
+            board.appendChild(card);
+
+        }
+    );
+
+}
+
+
+function startTimer() {
+
+    if (gameStarted) {
+        return;
+    }
+
+
+    gameStarted = true;
+
+
+    timerInterval =
+        setInterval(
+            () => {
+
+                seconds++;
+
+                const minutes =
+                    Math.floor(
+                        seconds / 60
+                    );
+
+                const secs =
+                    seconds % 60;
+
+
+                timerElement.textContent =
+
+                    String(minutes)
+                        .padStart(2, "0")
+
+                    + ":"
+
+                    + String(secs)
+                        .padStart(2, "0");
+
+            },
+
+            1000
+
+        );
+
+}
+
+
+function flipCard() {
+
+    if (
+        lockBoard ||
+        this === firstCard ||
+        this.classList.contains("matched")
+    ) {
+        return;
+    }
+
+
+    startTimer();
+
+
+    this.classList.add(
+        "flipped"
+    );
+
+
+    if (!firstCard) {
+
+        firstCard = this;
+
+        return;
+
+    }
+
+
+    secondCard = this;
+
+    moves++;
+
+    movesElement.textContent =
+        moves;
+
+
+    checkMatch();
+
+}
+
+
+function checkMatch() {
+
+    const match =
+        firstCard.dataset.symbol ===
+        secondCard.dataset.symbol;
+
+
+    if (match) {
+
+        disableMatchedCards();
+
+    }
+
+    else {
+
+        unflipCards();
+
+    }
+
+}
+
+
+function disableMatchedCards() {
+
+    firstCard.classList.add(
+        "matched"
+    );
+
+    secondCard.classList.add(
+        "matched"
+    );
+
+
+    matches++;
+
+
+    score +=
+        Math.max(
+            10,
+            40 - moves
+        );
+
+
+    scoreElement.textContent =
+        score;
+
+
+    resetTurn();
+
+
+    if (matches === symbols.length) {
+
+        finishGame();
+
+    }
+
+}
+
+
+function unflipCards() {
+
+    lockBoard = true;
+
+
+    message.textContent =
+        "Not a match — try again!";
+
+
+    setTimeout(
+        () => {
+
+            firstCard.classList.remove(
+                "flipped"
+            );
+
+            secondCard.classList.remove(
+                "flipped"
+            );
+
+
+            resetTurn();
+
+        },
+
+        750
+
+    );
+
+}
+
+
+function resetTurn() {
+
+    [
+        firstCard,
+        secondCard
+    ] = [
+        null,
+        null
+    ];
+
+
+    lockBoard = false;
+
+}
+
+
+function finishGame() {
+
+    clearInterval(
+        timerInterval
+    );
+
+
+    const timeBonus =
+        Math.max(
+            0,
+            100 - seconds
+        );
+
+
+    score += timeBonus;
+
+
+    scoreElement.textContent =
+        score;
+
+
+    const oldBest =
+        Number(
+            localStorage.getItem(
+                "memoryBest"
+            )
+        ) || 0;
+
+
+    if (score > oldBest) {
+
+        localStorage.setItem(
+            "memoryBest",
+            score
+        );
+
+    }
+
+
+    document.getElementById(
+        "winText"
+    ).textContent =
+
+        `You completed the board in ${moves} moves and ${timerElement.textContent}. Final score: ${score}.`;
+
+
+    setTimeout(
+        () => {
+
+            document
+                .getElementById(
+                    "winScreen"
+                )
+                .classList.add(
+                    "show"
+                );
+
+        },
+
+        500
+
+    );
+
+}
+
+
+function showBest() {
+
+    const best =
+        Number(
+            localStorage.getItem(
+                "memoryBest"
+            )
+        ) || 0;
+
+
+    if (best === 0) {
+
+        message.textContent =
+            "No best score yet. Start playing!";
+
+    }
+
+    else {
+
+        message.innerHTML =
+            `🏆 Best Score: <strong>${best}</strong>`;
+
+    }
+
+}
+
+
+newGame();
+
+</script>
+
+
+</body>
+
+</html>
