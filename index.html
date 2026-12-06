@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXORA — Play Beyond Limits</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="bg-glow glow-one"></div>
+    <div class="bg-glow glow-two"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="#" class="brand">
+            <span class="brand-mark">N</span>
+            <span>NEXORA</span>
+        </a>
+
+        <nav class="nav-links">
+            <a class="active" href="#home">Discover</a>
+            <a href="#games">Games</a>
+            <a href="#popular">Trending</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-right">
+
+            <button class="icon-button" onclick="openSearch()">
+                <span>⌕</span>
+            </button>
+
+            <button class="profile-button">
+                <span class="profile-dot"></span>
+                Guest
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+    <main id="home">
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="live-dot"></span>
+                    100% FREE TO PLAY
+                </div>
+
+                <h1>
+                    ENTER THE
+                    <span>PLAYGROUND.</span>
+                </h1>
+
+                <p>
+                    Discover addictive browser games,
+                    challenge yourself and climb your
+                    personal leaderboard.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#games" class="primary-button">
+                        Explore Games
+                        <span>↗</span>
+                    </a>
+
+                    <a href="#popular" class="secondary-button">
+                        View Trending
+                    </a>
+
+                </div>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <strong>05+</strong>
+                        <span>Games</span>
+                    </div>
+
+                    <div class="stat-line"></div>
+
+                    <div>
+                        <strong>∞</strong>
+                        <span>Challenges</span>
+                    </div>
+
+                    <div class="stat-line"></div>
+
+                    <div>
+                        <strong>0</strong>
+                        <span>Downloads</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEATURED GAME -->
+            <div class="featured-wrapper">
+
+                <div class="featured-card">
+
+                    <div class="featured-image">
+
+                        <div class="featured-overlay"></div>
+
+                        <div class="featured-top">
+                            <span class="featured-badge">
+                                FEATURED
+                            </span>
+
+                            <span class="rating">
+                                ★ 4.9
+                            </span>
+                        </div>
+
+                        <div class="featured-info">
+
+                            <span class="category">
+                                ARCADE
+                            </span>
+
+                            <h2>Snake Reborn</h2>
+
+                            <p>
+                                The classic game.
+                                Reimagined.
+                            </p>
+
+                            <a href="games/snake.html"
+                               class="play-featured">
+                                PLAY NOW
+                                <span>→</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="floating-card">
+                    <span>🔥</span>
+                    <div>
+                        <small>POPULAR TODAY</small>
+                        <strong>Snake Reborn</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GAME SECTION -->
+        <section class="games-section" id="games">
+
+            <div class="section-header">
+
+                <div>
+                    <span class="section-label">
+                        GAME LIBRARY
+                    </span>
+
+                    <h2>Pick your <span>battle.</span></h2>
+                </div>
+
+                <button class="view-all"
+                        onclick="showAllGames()">
+                    View all →
+                </button>
+
+            </div>
+
+
+            <!-- FILTER -->
+            <div class="filters">
+
+                <button class="filter active"
+                        onclick="filterGames('all', this)">
+                    All Games
+                </button>
+
+                <button class="filter"
+                        onclick="filterGames('arcade', this)">
+                    Arcade
+                </button>
+
+                <button class="filter"
+                        onclick="filterGames('puzzle', this)">
+                    Puzzle
+                </button>
+
+                <button class="filter"
+                        onclick="filterGames('classic', this)">
+                    Classic
+                </button>
+
+            </div>
+
+
+            <!-- GAME GRID -->
+            <div class="game-grid">
+
+
+                <!-- SNAKE -->
+                <article class="game-card"
+                         data-category="arcade">
+
+                    <div class="game-cover snake-cover">
+
+                        <span class="game-number">
+                            01
+                        </span>
+
+                        <span class="cover-icon">
+                            🐍
+                        </span>
+
+                        <span class="game-tag">
+                            ARCADE
+                        </span>
+
+                    </div>
+
+                    <div class="game-details">
+
+                        <div>
+                            <h3>Snake Reborn</h3>
+
+                            <p>
+                                Grow. Survive. Dominate.
+                            </p>
+                        </div>
+
+                        <a href="games/snake.html"
+                           class="arrow-button">
+                            →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- TIC TAC TOE -->
+                <article class="game-card"
+                         data-category="classic">
+
+                    <div class="game-cover ttt-cover">
+
+                        <span class="game-number">
+                            02
+                        </span>
+
+                        <span class="cover-icon">
+                            ✕
+                        </span>
+
+                        <span class="game-tag">
+                            CLASSIC
+                        </span>
+
+                    </div>
+
+                    <div class="game-details">
+
+                        <div>
+                            <h3>Grid Wars</h3>
+
+                            <p>
+                                X vs O. Your move.
+                            </p>
+                        </div>
+
+                        <a href="games/tic-tac-toe.html"
+                           class="arrow-button">
+                            →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- RPS -->
+                <article class="game-card"
+                         data-category="classic">
+
+                    <div class="game-cover rps-cover">
+
+                        <span class="game-number">
+                            03
+                        </span>
+
+                        <span class="cover-icon">
+                            ✊
+                        </span>
+
+                        <span class="game-tag">
+                            CLASSIC
+                        </span>
+
+                    </div>
+
+                    <div class="game-details">
+
+                        <div>
+                            <h3>RPS Arena</h3>
+
+                            <p>
+                                Outsmart the machine.
+                            </p>
+                        </div>
+
+                        <a href="games/rps.html"
+                           class="arrow-button">
+                            →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- NUMBER -->
+                <article class="game-card"
+                         data-category="puzzle">
+
+                    <div class="game-cover number-cover">
+
+                        <span class="game-number">
+                            04
+                        </span>
+
+                        <span class="cover-icon">
+                            7
+                        </span>
+
+                        <span class="game-tag">
+                            PUZZLE
+                        </span>
+
+                    </div>
+
+                    <div class="game-details">
+
+                        <div>
+                            <h3>Mind Guess</h3>
+
+                            <p>
+                                Can you crack the number?
+                            </p>
+                        </div>
+
+                        <a href="games/number-guess.html"
+                           class="arrow-button">
+                            →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- MEMORY -->
+                <article class="game-card"
+                         data-category="puzzle">
+
+                    <div class="game-cover memory-cover">
+
+                        <span class="game-number">
+                            05
+                        </span>
+
+                        <span class="cover-icon">
+                            ◆
+                        </span>
+
+                        <span class="game-tag">
+                            PUZZLE
+                        </span>
+
+                    </div>
+
+                    <div class="game-details">
+
+                        <div>
+                            <h3>Memory Flux</h3>
+
+                            <p>
+                                Match them all.
+                            </p>
+                        </div>
+
+                        <a href="games/memory.html"
+                           class="arrow-button">
+                            →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRENDING -->
+        <section class="trending" id="popular">
+
+            <div class="trending-content">
+
+                <span class="section-label">
+                    PLAYER FAVORITE
+                </span>
+
+                <h2>
+                    Your next
+                    <span>obsession.</span>
+                </h2>
+
+                <p>
+                    New games and challenges are
+                    coming to NEXORA.
+                </p>
+
+                <button class="notify-button"
+                        onclick="notifyMe()">
+                    Notify me
+                </button>
+
+            </div>
+
+            <div class="orb">
+
+                <div class="orb-inner">
+                    🎮
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer id="about">
+
+        <div class="footer-brand">
+
+            <div class="brand">
+                <span class="brand-mark">N</span>
+                NEXORA
+            </div>
+
+            <p>
+                Play beyond limits.
+            </p>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 NEXORA
+            </span>
+
+            <span>
+                Built for players.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SEARCH MODAL -->
+    <div class="search-modal" id="searchModal">
+
+        <div class="search-box">
+
+            <button onclick="closeSearch()"
+                    class="close-search">
+                ×
+            </button>
+
+            <span>SEARCH GAMES</span>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Try Snake, Memory..."
+                onkeyup="searchGames()"
+            >
+
+            <div id="searchResults"></div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
